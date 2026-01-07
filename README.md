@@ -138,11 +138,37 @@ python -m mcp_server_nacos
 Add this to your `claude_desktop_config.json`:
 
 <details>
-<summary>Using uvx</summary>
+<summary>Using uvx (推荐使用用户名密码)</summary>
 
 ```json
 "mcpServers": {
-  "git": {
+  "nacos": {
+    "command": "uvx",
+    "args": [
+        "nacos-mcp-server",
+        "--host",
+        "your_nacos_host",
+        "--port",
+        "your_nacos_main_port, such as 8848",
+        "--username",
+        "your_nacos_username",
+        "--password",
+        "your_nacos_password"
+      ],
+  }
+}
+```
+
+> 使用用户名密码方式，服务器会自动获取并刷新accessToken，无需手动管理token有效期。
+
+</details>
+
+<details>
+<summary>Using uvx (使用现有access_token)</summary>
+
+```json
+"mcpServers": {
+  "nacos": {
     "command": "uvx",
     "args": [
         "nacos-mcp-server",
@@ -151,37 +177,58 @@ Add this to your `claude_desktop_config.json`:
         "--port",
         "your_nacos_main_port, such as 8848",
         "--access_token",
-        "your_nacos_access_token, get from `login` api: /nacos/v3/auth/user/login with `username` and `password`"
+        "your_nacos_access_token"
       ],
   }
 }
 ```
 
-> You may need to put the full path to the `uvx` executable in the `command` field. You can get this by running `which uvx` on MacOS/Linux or `where uvx` on Windows.
+> 如果已有access_token，可以直接使用。但请注意token有有效期，过期后需要手动重新获取。
 
 </details>
 
 <details>
-<summary>Using pip installation</summary>
+<summary>Using pip installation (用户名密码方式)</summary>
 
 ```json
 "mcpServers": {
-  "git": {
+  "nacos": {
     "command": "python",
         "args": [
         "-m",
-        "nacos-mcp-server",
+        "mcp_server_nacos",
         "--host",
         "your_nacos_host",
         "--port",
         "your_nacos_main_port, such as 8848",
-        "--access_token",
-        "your_nacos_access_token, get from `login` api: /nacos/v3/auth/user/login with `username` and `password`"
+        "--username",
+        "your_nacos_username",
+        "--password",
+        "your_nacos_password"
       ],
   }
 }
 ```
 </details>
+
+> You may need to put the full path to the `uvx` executable in the `command` field. You can get this by running `which uvx` on MacOS/Linux or `where uvx` on Windows.
+
+### 认证方式说明
+
+现在支持两种认证方式：
+
+1. **用户名密码方式（推荐）**：
+   - 使用 `--username` 和 `--password` 参数
+   - 服务器会自动调用Nacos登录API获取accessToken
+   - 支持token自动刷新（当token失效或即将过期时）
+   - 支持定期刷新token（在token有效期的一半时间后自动刷新）
+
+2. **直接使用access_token**：
+   - 使用 `--access_token` 参数
+   - 需要手动管理token有效期
+   - 当token失效时，需要重新启动服务器并传入新的token
+
+**注意**：如果同时提供了access_token和用户名密码，优先使用用户名密码方式。
 
 ## Development
 
