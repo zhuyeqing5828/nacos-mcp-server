@@ -19,5 +19,3 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/mcp_server_nacos"]
 
-[tool.uv]
-dev-dependencies = ["pyright>=1.1.389"]
