@@ -42,19 +42,19 @@ class NacosAuth:
             bool: 登录是否成功
         """
         url = self.get_login_url()
-        json_data = {
+        data = {
             'username': self.username,
             'password': self.password
         }
 
         headers = {
-            'Content-Type': 'application/json',
+            'Content-Type': 'application/x-www-form-urlencoded',
             'User-Agent': 'Nacos-MCP-Server:v0.1.2'
         }
 
         try:
             async with httpx.AsyncClient() as client:
-                response = await client.post(url, json=json_data, headers=headers, timeout=30.0)
+                response = await client.post(url, data=data, headers=headers, timeout=30.0)
 
                 if response.status_code == httpx.codes.OK:
                     result = response.json()

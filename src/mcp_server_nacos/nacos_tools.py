@@ -28,17 +28,17 @@ class NacosListServices(NacosTool):
             inputSchema={
                 "type": "object",
                 "properties": {
-                    "pageNo": {"type": "int", "description": "The current page number, default is 1."},
-                    "pageSize": {"type": "int", "description": "The size of services in each page, default is 100"},
+                    "pageNo": {"type": "integer", "description": "The current page number, default is 1."},
+                    "pageSize": {"type": "integer", "description": "The size of services in each page, default is 100"},
                     "namespaceId": {"type": "string",
                                     "description": "The namespaceId of services, default is `public` if missing"},
                     "groupNameParam": {"type": "string",
                                        "description": "The groupName pattern of services, default null means all group if missing. if not null, server will search all service match groupName both prefix and subfix, such as: input `test`, groupName `test`, `atest`, `testb`, `atestb` will all matched"},
                     "serviceNameParam": {"type": "string",
                                          "description": "The serviceName pattern of services, default null means all service if missing.  if not null, server will search all service match serviceName both prefix and subfix, such as: input `test`, serviceName `test`, `atest`, `testb`, `atestb` will all matched"},
-                    "ignoreEmptyService": {"type": "bool",
+                    "ignoreEmptyService": {"type": "boolean",
                                            "description": "Whether ignore the empty service in result, default is true"},
-                    "withInstances": {"type": "bool",
+                    "withInstances": {"type": "boolean",
                                       "description": "Whether contain instances under each services in result, recommend and default is false"},
                 },
                 "required": ["pageNo", "pageSize"],
@@ -99,15 +99,15 @@ class NacosListServiceSubscribers(NacosTool):
             inputSchema={
                 "type": "object",
                 "properties": {
-                    "pageNo": {"type": "int", "description": "The current page number, default is 1."},
-                    "pageSize": {"type": "int", "description": "The size of subscribers in each page, default is 100"},
+                    "pageNo": {"type": "integer", "description": "The current page number, default is 1."},
+                    "pageSize": {"type": "integer", "description": "The size of subscribers in each page, default is 100"},
                     "namespaceId": {"type": "string",
                                     "description": "The namespaceId of service, default is `public` if missing"},
                     "groupName": {"type": "string",
                                   "description": "The groupName pattern of service, default is `DEFAULT_GROUP` if missing"},
                     "serviceName": {"type": "string",
                                     "description": "The serviceName pattern of service, required."},
-                    "aggregation": {"type": "bool",
+                    "aggregation": {"type": "boolean",
                                     "description": "Whether aggregation from whole cluster, if `false`, only get subscribers from requested node, default `true` if missing"}
                 },
                 "required": ["pageNo", "pageSize", "serviceName"],
@@ -124,8 +124,8 @@ class NacosListConfigs(NacosTool):
             inputSchema={
                 "type": "object",
                 "properties": {
-                    "pageNo": {"type": "int", "description": "The current page number, default is 1."},
-                    "pageSize": {"type": "int", "description": "The size of configs in each page, default is 100"},
+                    "pageNo": {"type": "integer", "description": "The current page number, default is 1."},
+                    "pageSize": {"type": "integer", "description": "The size of configs in each page, default is 100"},
                     "namespaceId": {"type": "string",
                                     "description": "The namespaceId of configs, default is `public` if missing"},
                     "groupName": {"type": "string",
@@ -178,8 +178,8 @@ class NacosListConfigHistory(NacosTool):
             inputSchema={
                 "type": "object",
                 "properties": {
-                    "pageNo": {"type": "int", "description": "The current page number, default is 1."},
-                    "pageSize": {"type": "int",
+                    "pageNo": {"type": "integer", "description": "The current page number, default is 1."},
+                    "pageSize": {"type": "integer",
                                  "description": "The size of config history records in each page, default is 100"},
                     "namespaceId": {"type": "string",
                                     "description": "The namespaceId of config, default is `public` if missing"},
@@ -208,7 +208,7 @@ class NacosGetConfigHistory(NacosTool):
                                   "description": "The groupName of config, Required."},
                     "dataId": {"type": "string",
                                "description": "The dataId of config, Required."},
-                    "nid": {"type": "long",
+                    "nid": {"type": "integer",
                             "description": "the actual id of config history record, Get from list config history api/tool, `id` field."},
                 },
                 "required": ["groupName", "dataId"],
@@ -230,7 +230,7 @@ class NacosListConfigListeners(NacosTool):
                                   "description": "The groupName of config, Required."},
                     "dataId": {"type": "string",
                                "description": "The dataId of config, Required."},
-                    "aggregation": {"type": "bool",
+                    "aggregation": {"type": "boolean",
                                     "description": "Whether aggregation from whole cluster, if `false`, only get listeners from requested node, default `true` if missing"}
                 },
                 "required": ["groupName", "dataId"],
@@ -250,7 +250,7 @@ class NacosListListenedConfigs(NacosTool):
                                     "description": "The namespaceId of configs, default is `public` if missing"},
                     "ip": {"type": "string",
                                   "description": "The client ip of config listeners, Required."},
-                    "aggregation": {"type": "bool",
+                    "aggregation": {"type": "boolean",
                                     "description": "Whether aggregation from whole cluster, if `false`, only get listeners from requested node, default `true` if missing"}
                 },
                 "required": ["ip"],
